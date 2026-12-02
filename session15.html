@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Psikologi Pendidikan | Lingkungan Positif & Manajemen Kelas</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Plus Jakarta Sans & Merriweather -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    .font-serif-academic {
+      font-family: 'Merriweather', serif;
+    }
+    .tab-panel {
+      display: none;
+      animation: fadeIn 0.28s ease-out;
+    }
+    .tab-panel.active {
+      display: block;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .apa-hanging {
+      padding-left: 2rem;
+      text-indent: -2rem;
+    }
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Top Academic Banner & Navigation -->
+  <header class="bg-gradient-to-r from-slate-900 via-emerald-950 to-slate-900 text-white shadow-lg border-b border-emerald-800/40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5">
+        <div class="space-y-2">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/30 text-emerald-200 text-xs font-semibold tracking-wide uppercase">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            Mata Kuliah: Psikologi Pendidikan • Modul Perkuliahan
+          </div>
+          <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white leading-tight">
+            Lingkungan Positif yang Mendukung Proses Belajar
+          </h1>
+          <p class="text-slate-300 text-sm sm:text-base font-serif-academic italic">
+            Ide Utama Pengelolaan Kelas (Classroom Management) &amp; Contoh Penerapannya dalam Praktik Pembelajaran
+          </p>
+        </div>
+
+        <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-2xl p-4 text-xs sm:text-sm text-slate-200 shrink-0 max-w-md">
+          <div class="font-bold text-emerald-300 mb-1">Capaian Pembelajaran Mata Kuliah (CPMK):</div>
+          <ul class="space-y-1 text-slate-200/90">
+            <li>• Menjelaskan konsep, tujuan, &amp; paradigma pengelolaan kelas positif</li>
+            <li>• Menganalisis 4 pilar teoretis (Kounin, Baumrind, Ekologi, Aturan vs Prosedur)</li>
+            <li>• Menerapkan &amp; menyimulasikan 5 strategi manajemen kelas efektif</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sticky Navigation Tabs -->
+    <nav class="bg-slate-950/70 border-t border-white/10 sticky top-0 z-30 backdrop-blur-md">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex overflow-x-auto py-2 gap-1.5 sm:gap-2" role="tablist" aria-label="Navigasi Materi Pengelolaan Kelas">
+          <button onclick="switchTab('ide')" id="tab-btn-ide" class="nav-btn active whitespace-nowrap px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-emerald-600 text-white shadow-sm">
+            1. Ide Utama &amp; 4 Pilar
+          </button>
+          <button onclick="switchTab('penerapan')" id="tab-btn-penerapan" class="nav-btn whitespace-nowrap px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all text-slate-300 hover:text-white hover:bg-white/10">
+            2. 5 Contoh Penerapan Kelas
+          </button>
+          <button onclick="switchTab('simulasi')" id="tab-btn-simulasi" class="nav-btn whitespace-nowrap px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all text-slate-300 hover:text-white hover:bg-white/10">
+            3. Simulasi &amp; Alat Praktik Guru
+          </button>
+          <button onclick="switchTab('ringkasan')" id="tab-btn-ringkasan" class="nav-btn whitespace-nowrap px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all text-slate-300 hover:text-white hover:bg-white/10">
+            4. Matriks Prinsip &amp; Pustaka
+          </button>
+          <button onclick="switchTab('evaluasi')" id="tab-btn-evaluasi" class="nav-btn whitespace-nowrap px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all text-slate-300 hover:text-white hover:bg-white/10">
+            5. Evaluasi Pemahaman (5 Soal)
+          </button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+    <!-- ==================== TAB 1: IDE UTAMA & 4 PILAR ==================== -->
+    <section id="panel-ide" class="tab-panel active space-y-8">
+      <!-- Pengantar Dosen & Definisi -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8 space-y-6">
+        <div class="bg-slate-900 text-slate-100 rounded-2xl p-5 sm:p-6 border border-slate-800">
+          <div class="text-xs font-bold uppercase tracking-wider text-emerald-400 mb-1.5">Pengantar Senior Lecturer</div>
+          <blockquote class="font-serif-academic italic text-xs sm:text-sm leading-relaxed text-slate-200">
+            "Manajemen kelas sering kali disalahartikan sebagai upaya 'mendisiplinkan' siswa dengan hukuman atau menjaga kelas tetap sunyi senyap seperti perpustakaan. Dalam perspektif Psikologi Pendidikan modern, pengelolaan kelas yang efektif justru bertujuan menciptakan ekosistem belajar yang aktif, aman secara psikologis, dan memaksimalkan waktu keterlibatan siswa dalam tugas akademik (academic learning time)."
+          </blockquote>
+        </div>
+
+        <div class="space-y-3">
+          <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">Bagian 01 • Konsep Dasar</span>
+          <h2 class="text-2xl font-bold text-slate-900">Ide Utama Pengelolaan Kelas (<em>Classroom Management</em>)</h2>
+          <p class="text-sm sm:text-base text-slate-700 leading-relaxed">
+            Dalam Psikologi Pendidikan, <strong>pengelolaan kelas (<em>classroom management</em>)</strong> didefinisikan sebagai serangkaian tindakan, strategi, dan keputusan pedagogis yang diambil oleh pendidik untuk menciptakan dan mempertahankan lingkungan belajar yang kondusif bagi keberhasilan instruksi maupun perkembangan sosial-emosional peserta didik.
+          </p>
+        </div>
+
+        <!-- 3 Tujuan Pokok -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div class="rounded-2xl p-5 bg-emerald-50/70 border border-emerald-200 space-y-2">
+            <div class="w-9 h-9 rounded-xl bg-emerald-600 text-white font-bold flex items-center justify-center text-sm">01</div>
+            <h3 class="font-bold text-slate-900 text-base">Memaksimalkan <em>Academic Learning Time</em></h3>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              Mengurangi waktu yang terbuang akibat transisi yang kacau, gangguan perilaku, atau prosedur administrasi kelas yang tidak efisien.
+            </p>
+          </div>
+          <div class="rounded-2xl p-5 bg-sky-50/70 border border-sky-200 space-y-2">
+            <div class="w-9 h-9 rounded-xl bg-sky-600 text-white font-bold flex items-center justify-center text-sm">02</div>
+            <h3 class="font-bold text-slate-900 text-base">Keamanan Psikologis &amp; Iklim Positif</h3>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              Membangun rasa memiliki (<em>sense of belonging</em>), saling menghargai, dan kebebasan siswa bertanya atau berbuat salah tanpa takut dipermalukan.
+            </p>
+          </div>
+          <div class="rounded-2xl p-5 bg-amber-50/70 border border-amber-200 space-y-2">
+            <div class="w-9 h-9 rounded-xl bg-amber-600 text-white font-bold flex items-center justify-center text-sm">03</div>
+            <h3 class="font-bold text-slate-900 text-base">Mendorong Regulasi Diri (<em>Self-Regulation</em>)</h3>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              Menggeser kontrol dari kepatuhan eksternal (takut dihukum) menuju disiplin internal di mana siswa bertanggung jawab atas perilaku dan belajarnya sendiri.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 Pilar Konseptual Interactive Explorer -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8 space-y-6">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">Kerangka Teoretis Interaktif</span>
+          <h3 class="text-xl font-bold text-slate-900 mt-1">Empat Pilar Konseptual Pengelolaan Kelas Efektif</h3>
+          <p class="text-sm text-slate-600 mt-1">Pilih setiap pilar di bawah ini untuk membedah konsep kunci dan implikasi pedagogisnya.</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          <button onclick="selectPillar(1)" id="pillar-btn-1" class="pillar-btn text-left p-4 rounded-xl border-2 border-emerald-600 bg-emerald-50 transition-all">
+            <div class="text-xs font-bold text-emerald-700 uppercase">Pilar 1 • Jacob Kounin</div>
+            <div class="font-bold text-slate-900 text-sm mt-1">Pendekatan Preventif vs Kuratif</div>
+          </button>
+          <button onclick="selectPillar(2)" id="pillar-btn-2" class="pillar-btn text-left p-4 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 transition-all">
+            <div class="text-xs font-bold text-slate-500 uppercase">Pilar 2 • Diana Baumrind</div>
+            <div class="font-bold text-slate-900 text-sm mt-1">Gaya Kepemimpinan Otoritatif</div>
+          </button>
+          <button onclick="selectPillar(3)" id="pillar-btn-3" class="pillar-btn text-left p-4 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 transition-all">
+            <div class="text-xs font-bold text-slate-500 uppercase">Pilar 3 • Ekologi Kelas</div>
+            <div class="font-bold text-slate-900 text-sm mt-1">Penataan Fisik &amp; Psikososial</div>
+          </button>
+          <button onclick="selectPillar(4)" id="pillar-btn-4" class="pillar-btn text-left p-4 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 transition-all">
+            <div class="text-xs font-bold text-slate-500 uppercase">Pilar 4 • Struktur Kelas</div>
+            <div class="font-bold text-slate-900 text-sm mt-1">Aturan (Rules) vs Prosedur</div>
+          </button>
+        </div>
+
+        <!-- Pillar Detail Display -->
+        <div id="pillar-detail-box" class="bg-slate-50 border border-slate-200 rounded-2xl p-6 space-y-4">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: 5 CONTOH PENERAPAN KELAS ==================== -->
+    <section id="panel-penerapan" class="tab-panel space-y-6">
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">Bagian 02 • Implementasi Praktis</span>
+            <h2 class="text-2xl font-bold text-slate-900 mt-1">5 Contoh Penerapan Manajemen Kelas dalam Praktik</h2>
+            <p class="text-sm sm:text-base text-slate-600 mt-1">
+              Studi situasi kelas nyata, langkah operasional guru, serta dampak psikologisnya bagi peserta didik.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <button onclick="filterExamples('all')" class="ex-filter-btn active px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-600 text-white" data-filter="all">Semua (5)</button>
+            <button onclick="filterExamples('preventif')" class="ex-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200" data-filter="preventif">Preventif &amp; Struktur</button>
+            <button onclick="filterExamples('responsif')" class="ex-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200" data-filter="responsif">Intervensi &amp; Motivasi</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="examples-container" class="space-y-5">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: SIMULASI & ALAT PRAKTIK GURU ==================== -->
+    <section id="panel-simulasi" class="tab-panel space-y-8">
+      <!-- Tool 1: Transition Visual Timer & Attention Signal Simulator -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-6 bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-7 flex flex-col justify-between space-y-5">
+          <div class="space-y-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">Alat Praktik 1 • Manajemen Transisi</span>
+            <h3 class="text-xl font-bold text-slate-900">Simulator <em>Visual Timer</em> Transisi Kelompok</h3>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              Latih prosedur transisi 3 langkah: (1) Isyarat perhatian, (2) Instruksi sebelum berpindah, dan (3) Hitung mundur visual agar perpindahan kelompok berjalan tertib tanpa gaduh.
+            </p>
+          </div>
+
+          <div class="bg-slate-900 text-white rounded-2xl p-6 text-center space-y-4">
+            <div id="transition-phase-badge" class="inline-block px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-bold uppercase">
+              Siap Memulai Transisi
+            </div>
+            <div id="timer-display" class="text-5xl font-extrabold tracking-tight font-mono text-white">
+              00:60
+            </div>
+            <p id="transition-script" class="text-xs sm:text-sm text-slate-300 min-h-[42px] leading-relaxed">
+              "Perhatian semuanya... (angkat tangan 5 detik). Jangan bergerak dulu, dengarkan tugas kelompok terlebih dahulu sebelum berpindah!"
+            </p>
+            <div class="w-full h-2.5 bg-slate-800 rounded-full overflow-hidden">
+              <div id="timer-progress" class="bg-emerald-500 h-full transition-all duration-300" style="width: 100%"></div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-2">
+            <button onclick="startTransitionTimer(60)" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs transition">
+              Mulai Timer 60 Detik
+            </button>
+            <button onclick="startTransitionTimer(15)" class="px-4 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-xs transition">
+              Simulasi Cepat (15 Detik)
+            </button>
+            <button onclick="resetTransitionTimer()" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs transition">
+              Reset Timer
+            </button>
+          </div>
+        </div>
+
+        <!-- Tool 2: Behavior-Specific Praise Transformer -->
+        <div class="lg:col-span-6 bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-7 flex flex-col justify-between space-y-5">
+          <div class="space-y-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-sky-700">Alat Praktik 2 • Penguatan Positif</span>
+            <h3 class="text-xl font-bold text-slate-900">Transformator Kalimat Guru Positif</h3>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              Bandingkan bagaimana mengubah respons guru yang bersifat reaktif/umum menjadi <strong>komunikasi otoritatif &amp; pujian spesifik perilaku (<em>Behavior-Specific Praise</em>)</strong>.
+            </p>
+          </div>
+
+          <div class="space-y-3" id="praise-transformer-list">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Tool 3: Classroom Scenario Decision Simulator -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8 space-y-5">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-amber-700">Simulasi Pengambilan Keputusan Pedagogis</span>
+          <h3 class="text-xl font-bold text-slate-900 mt-1">Bagaimana Respons Anda sebagai Pendidik?</h3>
+          <p class="text-sm text-slate-600 mt-1">Pilih tindakan manajemen kelas yang paling selaras dengan prinsip psikologi pendidikan positif pada dua situasi berikut.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="scenario-sim-container">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: MATRIKS PRINSIP & PUSTAKA ==================== -->
+    <section id="panel-ringkasan" class="tab-panel space-y-8">
+      <!-- Summary Matrix -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8 space-y-5">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">Sintesis Perkuliahan</span>
+          <h2 class="text-2xl font-bold text-slate-900 mt-1">Ringkasan Prinsip Kunci untuk Calon Pendidik</h2>
+          <p class="text-sm text-slate-600 mt-1">Perbandingan paradigma pengelolaan kelas reaktif vs. proaktif dan positif.</p>
+        </div>
+
+        <div class="overflow-x-auto rounded-xl border border-slate-200">
+          <table class="w-full text-left border-collapse text-sm">
+            <thead>
+              <tr class="bg-slate-900 text-white">
+                <th class="p-4 font-bold w-1/4">Aspek</th>
+                <th class="p-4 font-bold w-3/8 bg-rose-950/90">Praktik Kurang Efektif (Reaktif)</th>
+                <th class="p-4 font-bold w-3/8 bg-emerald-900/90">Praktik Efektif (Proaktif &amp; Positif)</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 bg-white">
+              <tr class="hover:bg-slate-50">
+                <td class="p-4 font-bold text-slate-900">Fokus Utama</td>
+                <td class="p-4 text-slate-700">Menghentikan keributan setelah terjadi</td>
+                <td class="p-4 text-slate-700 font-medium">Mencegah gangguan melalui struktur &amp; keterlibatan aktif</td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="p-4 font-bold text-slate-900">Aturan Kelas</td>
+                <td class="p-4 text-slate-700">Panjang, kaku, penuh kata <em>"Dilarang..."</em></td>
+                <td class="p-4 text-slate-700 font-medium">Singkat (&le; 5 butir), positif, disepakati bersama</td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="p-4 font-bold text-slate-900">Respons Pelanggaran</td>
+                <td class="p-4 text-slate-700">Teguran keras di depan umum / sarkasme</td>
+                <td class="p-4 text-slate-700 font-medium">Intervensi profil rendah (<em>proximity</em>, isyarat, dialog empatik)</td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="p-4 font-bold text-slate-900">Peran Siswa</td>
+                <td class="p-4 text-slate-700">Objek pasif yang dikontrol guru</td>
+                <td class="p-4 text-slate-700 font-medium">Subjek aktif yang melatih regulasi diri (<em>self-regulation</em>)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- APA 7th Edition Reference List -->
+      <div class="bg-slate-900 text-slate-300 rounded-2xl p-6 sm:p-8 space-y-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">Rujukan Akademik</span>
+          <h3 class="text-white font-bold text-xl mt-1">Daftar Pustaka (Format APA 7th Edition)</h3>
+        </div>
+        <div class="space-y-3 text-xs sm:text-sm font-serif-academic leading-relaxed">
+          <p class="apa-hanging">Baumrind, D. (1991). The influence of parenting style on adolescent competence and substance use. <em>The Journal of Early Adolescence</em>, <em>11</em>(1), 56–95. https://doi.org/10.1177/0272431691111004</p>
+          <p class="apa-hanging">Emmer, E. T., &amp; Sabornie, E. J. (Eds.). (2015). <em>Handbook of classroom management</em> (2nd ed.). Routledge.</p>
+          <p class="apa-hanging">Evertson, C. M., &amp; Emmer, E. T. (2017). <em>Classroom management for elementary teachers</em> (10th ed.). Pearson.</p>
+          <p class="apa-hanging">Kounin, J. S. (1970). <em>Discipline and group management in classrooms</em>. Holt, Rinehart and Winston.</p>
+          <p class="apa-hanging">Marzano, R. J., Marzano, J. S., &amp; Pickering, D. J. (2003). <em>Classroom management that works: Research-based strategies for every teacher</em>. Association for Supervision and Curriculum Development (ASCD).</p>
+          <p class="apa-hanging">Santrock, J. W. (2021). <em>Educational psychology</em> (7th ed.). McGraw-Hill Education.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: EVALUASI PEMAHAMAN (5 SOAL MC) ==================== -->
+    <section id="panel-evaluasi" class="tab-panel space-y-6">
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-5">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">Asesmen Formatif Mahasiswa</span>
+            <h2 class="text-2xl font-bold text-slate-900 mt-1">Evaluasi Pemahaman (5 Soal Pilihan Ganda)</h2>
+            <p class="text-sm text-slate-600 mt-1">Uji penguasaan konsep pengelolaan kelas positif Anda, lalu klik <strong>Periksa Jawaban &amp; Lihat Pembahasan Dosen</strong>.</p>
+          </div>
+          <div id="quiz-score-badge" class="hidden px-4 py-2.5 rounded-xl bg-emerald-50 border border-emerald-300 text-emerald-900 font-bold text-sm">
+            Skor Anda: <span id="quiz-score-value">0</span>/100
+          </div>
+        </div>
+
+        <div id="quiz-validation-msg" class="hidden mt-4 p-3.5 rounded-xl bg-amber-50 border border-amber-300 text-amber-900 text-sm font-medium">
+          Harap menjawab seluruh 5 pertanyaan terlebih dahulu sebelum memeriksa hasil evaluasi.
+        </div>
+
+        <div id="quiz-container" class="space-y-6 mt-6">
+          <!-- Populated by JS -->
+        </div>
+
+        <div class="mt-8 pt-6 border-t border-slate-200 flex flex-wrap items-center gap-3">
+          <button onclick="submitQuiz()" class="px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-sm transition">
+            Periksa Jawaban &amp; Lihat Pembahasan Dosen
+          </button>
+          <button onclick="resetQuiz()" class="px-5 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm transition">
+            Ulangi Kuis
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-slate-900 text-slate-400 border-t border-slate-800 py-6 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
+      <div>
+        <span class="font-semibold text-slate-200">Portal Pembelajaran Psikologi Pendidikan</span> — Modul Lingkungan Positif &amp; Pengelolaan Kelas
+      </div>
+      <div>
+        Disusun oleh Senior Lecturer Psikologi Pendidikan
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // ==================== TAB NAVIGATION ====================
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-panel').forEach(panel => panel.classList.remove('active'));
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.classList.remove('active', 'bg-emerald-600', 'text-white', 'shadow-sm');
+        btn.classList.add('text-slate-300', 'hover:text-white', 'hover:bg-white/10');
+      });
+
+      const activePanel = document.getElementById('panel-' + tabId);
+      const activeBtn = document.getElementById('tab-btn-' + tabId);
+      if (activePanel) activePanel.classList.add('active');
+      if (activeBtn) {
+        activeBtn.classList.add('active', 'bg-emerald-600', 'text-white', 'shadow-sm');
+        activeBtn.classList.remove('text-slate-300', 'hover:text-white', 'hover:bg-white/10');
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ==================== TAB 1: 4 PILLARS DATA ====================
+    const pillarsData = {
+      1: {
+        badge: "Pilar 1 • Teori Jacob Kounin (1970)",
+        title: "Pendekatan Preventif Lebih Utama daripada Kuratif",
+        summary: "Riset klasik Jacob Kounin membuktikan bahwa guru yang sukses mengelola kelas bukanlah guru yang paling ahli menangani keributan setelah meledak, melainkan guru yang mampu mencegah keributan terjadi sejak dini.",
+        points: [
+          { term: "Withitness (Kewaspadaan Menyeluruh)", desc: "Guru memiliki 'mata di belakang kepala'—mengetahui apa yang terjadi di seluruh sudut kelas dan merespons potensi gangguan secara akurat sebelum membesar." },
+          { term: "Overlapping (Tumpang Tindih)", desc: "Kemampuan menangani dua hal sekaligus tanpa memutus alur pelajaran (misalnya berjalan mendekati siswa yang mengobrol sambil tetap menjelaskan konsep)." },
+          { term: "Smoothness & Momentum (Kelancaran & Momentum)", desc: "Menjaga alur transisi antaraktivitas tetap mulus tanpa jeda kosong berkepanjangan yang memicu kebosanan siswa." }
+        ]
+      },
+      2: {
+        badge: "Pilar 2 • Adaptasi Tipologi Diana Baumrind (1991)",
+        title: "Gaya Kepemimpinan Guru Otoritatif (Authoritative Classroom Style)",
+        summary: "Mengadaptasi tipologi pengasuhan Diana Baumrind ke dalam ruang kelas, gaya pengelolaan kelas paling optimal adalah Otoritatif—bukan Otoriter maupun Permisif.",
+        points: [
+          { term: "Otoritatif (Optimal)", desc: "Menetapkan aturan dan ekspektasi perilaku yang jelas, konsisten, dan tinggi, diimbangi dengan kehangatan, empati, serta dialog dua arah yang menghargai otonomi siswa." },
+          { term: "Otoriter (Kontrol Tinggi, Kehangatan Rendah)", desc: "Fokus pada kepatuhan kaku dan hukuman; memicu ketakutan, kecemasan, atau pemberontakan pasif siswa." },
+          { term: "Permisif (Kontrol Rendah, Kehangatan Tinggi)", desc: "Minim batasan dan struktur jelas; kelas menjadi kacau sehingga waktu belajar efektif hilang." }
+        ]
+      },
+      3: {
+        badge: "Pilar 3 • Desain Lingkungan Belajar",
+        title: "Penataan Ekologi Fisik dan Psikososial Kelas",
+        summary: "Lingkungan kelas bekerja secara simultan melalui dimensi ruang fisik dan kualitas relasi interpersonal di dalamnya.",
+        points: [
+          { term: "Ekologi Fisik", desc: "Tata letak meja, pencahayaan, sirkulasi udara, dan aksesibilitas pandangan siswa ke papan tulis disesuaikan dengan metode belajar (diskusi kelompok vs. kerja mandiri)." },
+          { term: "Ekologi Psikososial", desc: "Hubungan positif antara guru–siswa (teacher-student relationship) dan hubungan antarteman sebaya (peer climate) yang suportif serta bebas dari perundungan (bullying)." }
+        ]
+      },
+      4: {
+        badge: "Pilar 4 • Struktur Operasional Kelas",
+        title: "Perbedaan Antara Aturan (Rules) dan Prosedur (Procedures)",
+        summary: "Banyak guru mencampuradukkan aturan moral dengan rutinitas teknis harian sehingga daftar larangan menjadi terlalu panjang dan sulit diingat siswa.",
+        points: [
+          { term: "Aturan (Rules)", desc: "Standar perilaku umum yang melindungi hak belajar, rasa hormat, dan keselamatan (jumlahnya sedikit, ≤ 5 butir, dan dirumuskan secara positif bersama siswa)." },
+          { term: "Prosedur (Procedures)", desc: "Langkah-langkah rutin untuk menjalankan aktivitas sehari-hari di kelas (cara mengumpulkan tugas, cara meminta izin ke toilet, cara transisi membentuk kelompok) yang dilatihkan sejak minggu pertama." }
+        ]
+      }
+    };
+
+    function selectPillar(id) {
+      [1, 2, 3, 4].forEach(num => {
+        const btn = document.getElementById('pillar-btn-' + num);
+        btn.classList.remove('border-2', 'border-emerald-600', 'bg-emerald-50');
+        btn.classList.add('border', 'border-slate-200', 'bg-white');
+        btn.querySelector('div:first-child').classList.remove('text-emerald-700');
+        btn.querySelector('div:first-child').classList.add('text-slate-500');
+      });
+
+      const activeBtn = document.getElementById('pillar-btn-' + id);
+      activeBtn.classList.remove('border', 'border-slate-200', 'bg-white');
+      activeBtn.classList.add('border-2', 'border-emerald-600', 'bg-emerald-50');
+      activeBtn.querySelector('div:first-child').classList.remove('text-slate-500');
+      activeBtn.querySelector('div:first-child').classList.add('text-emerald-700');
+
+      const data = pillarsData[id];
+      const box = document.getElementById('pillar-detail-box');
+      box.innerHTML = `
+        <div class="inline-block px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">${data.badge}</div>
+        <h4 class="text-lg sm:text-xl font-bold text-slate-900">${data.title}</h4>
+        <p class="text-sm text-slate-700 leading-relaxed">${data.summary}</p>
+        <div class="grid grid-cols-1 md:grid-cols-${data.points.length} gap-4 pt-2">
+          ${data.points.map(pt => `
+            <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+              <div class="font-bold text-emerald-800 text-sm mb-1">${pt.term}</div>
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">${pt.desc}</p>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    // ==================== TAB 2: 5 EXAMPLES DATA ====================
+    const examplesData = [
+      {
+        num: "Contoh 1",
+        category: "preventif",
+        tag: "Preventif & Komitmen Bersama",
+        title: "Kesepakatan Kelas Kolaboratif (Collaborative Class Charter)",
+        situation: "Awal semester baru pada kelas yang sering mengalami konflik antarsiswa dan keterlambatan pengumpulan tugas.",
+        steps: [
+          "Alih-alih menempelkan daftar larangan sepihak ('Dilarang ribut', 'Dilarang terlambat'), guru memfasilitasi diskusi 20 menit untuk merumuskan Komitmen Kelas dengan bahasa positif.",
+          "Butir 1: 'Kami mendengarkan secara aktif ketika orang lain berbicara.'",
+          "Butir 2: 'Kami menghargai waktu dengan hadir dan mengumpulkan tugas sesuai kesepakatan.'",
+          "Butir 3: 'Kami menjaga ruang kelas tetap aman dan nyaman bagi semua.'"
+        ],
+        impact: "Siswa merasa memiliki (ownership) terhadap aturan tersebut sehingga kepatuhan lahir dari kesadaran internal."
+      },
+      {
+        num: "Contoh 2",
+        category: "preventif",
+        tag: "Struktur & Momentum",
+        title: "Manajemen Transisi dengan Isyarat Nonverbal & Pengatur Waktu Visual",
+        situation: "Saat berpindah dari sesi ceramah guru ke kerja kelompok, kelas sering menjadi gaduh selama 5–7 menit.",
+        steps: [
+          "Guru melatih isyarat perhatian (attention signal), seperti mengangkat tangan atau menepuk pola irama tertentu hingga seluruh siswa berhenti berbicara dan menatap guru dalam 5 detik.",
+          "Guru memberikan instruksi sebelum perpindahan tempat ('Jangan bergerak dulu. Dengarkan tugas kelompoknya terlebih dahulu...').",
+          "Guru menampilkan penghitung waktu mundur (visual timer) di layar selama 60 detik bagi siswa untuk berpindah ke kelompok masing-masing."
+        ],
+        impact: "Mengurangi kebingungan kognitif siswa, meminimalkan waktu terbuang, dan menjaga momentum pembelajaran."
+      },
+      {
+        num: "Contoh 3",
+        category: "responsif",
+        tag: "Intervensi Tanpa Mempermalukan",
+        title: "Intervensi Berjenjang Tanpa Mempermalukan (Low-Profile Intervention)",
+        situation: "Dua siswa di barisan belakang mulai berbisik-bisik dan tertawa saat guru sedang menjelaskan konsep penting.",
+        steps: [
+          "Guru tidak berteriak memarahi mereka di depan kelas (yang justru memutus konsentrasi seluruh siswa dan memicu pembelaan diri).",
+          "Langkah 1 (Kontak mata singkat): Guru menatap singkat kedua siswa sambil tetap melanjutkan penjelasan.",
+          "Langkah 2 (Proximity Control): Guru berjalan perlahan ke arah meja kedua siswa tersebut sambil tetap mengajar.",
+          "Langkah 3 (Pengalihan halus): Guru menyapa lembut dengan menyebut nama atau meminta pendapat mereka terkait materi yang sedang dibahas."
+        ],
+        impact: "Perilaku menyimpang berhenti seketika tanpa merusak harga diri siswa maupun momentum belajar kelas."
+      },
+      {
+        num: "Contoh 4",
+        category: "preventif",
+        tag: "Ekologi Ruang Fisik",
+        title: "Penataan Ruang Kelas Berbasis Tujuan Pembelajaran (Flexible Seating & Zone)",
+        situation: "Mata pelajaran menuntut siswa melakukan diskusi kelompok kecil dilanjutkan dengan presentasi pleno.",
+        steps: [
+          "Guru menata meja membentuk formasi klaster (4–5 kursi per kelompok) agar siswa mudah bertatap muka dan berkolaborasi.",
+          "Disediakan jalur jalan (traffic lanes) yang lebar di antara klaster meja sehingga guru dapat menjangkau setiap kelompok dengan mudah tanpa terhalang tas siswa.",
+          "Disediakan Pojok Tenang (Calm/Focus Corner) bagi siswa yang membutuhkan regulasi emosi atau fokus mandiri sejenak."
+        ],
+        impact: "Lingkungan fisik secara alami memfasilitasi interaksi sosial positif sekaligus menekan potensi gesekan fisik antarsiswa."
+      },
+      {
+        num: "Contoh 5",
+        category: "responsif",
+        tag: "Motivasi & Penguatan Positif",
+        title: "Penguatan Positif Spesifik (Behavior-Specific Praise)",
+        situation: "Siswa sering kurang termotivasi untuk berpartisipasi aktif dalam diskusi atau enggan membantu teman yang kesulitan.",
+        steps: [
+          "Mengganti pujian umum ('Bagus sekali, kelas ini pintar') dengan pujian spesifik perilaku yang teramati.",
+          "Contoh 1: 'Terima kasih kepada Kelompok 2 yang sudah membagi peran pencatat dan penyaji dengan adil sehingga diskusi selesai tepat waktu.'",
+          "Contoh 2: 'Ibu mengapresiasi keberanian Dika mengajukan pertanyaan kritis tadi meskipun merasa ragu di awal.'"
+        ],
+        impact: "Berdasarkan teori penguatan (operant conditioning) dan efikasi diri Bandura, pujian spesifik memberikan umpan balik jelas mengenai perilaku positif apa yang diharapkan untuk diulangi."
+      }
+    ];
+
+    function renderExamples(filter = 'all') {
+      const container = document.getElementById('examples-container');
+      const filtered = filter === 'all' ? examplesData : examplesData.filter(item => item.category === filter);
+
+      container.innerHTML = filtered.map(ex => `
+        <article class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-7 space-y-4 hover:border-emerald-300 transition">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5">
+              <span class="px-3 py-1 rounded-lg bg-emerald-600 text-white text-xs font-bold">${ex.num}</span>
+              <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-semibold">${ex.tag}</span>
+            </div>
+          </div>
+
+          <h3 class="text-lg sm:text-xl font-bold text-slate-900">${ex.title}</h3>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 pt-1">
+            <div class="lg:col-span-4 bg-amber-50/70 border border-amber-200/80 rounded-xl p-4 space-y-1.5">
+              <div class="text-xs font-bold uppercase tracking-wider text-amber-800">Situasi Kelas</div>
+              <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">${ex.situation}</p>
+            </div>
+
+            <div class="lg:col-span-5 bg-slate-50 border border-slate-200/80 rounded-xl p-4 space-y-2">
+              <div class="text-xs font-bold uppercase tracking-wider text-slate-800">Langkah Penerapan Guru</div>
+              <ul class="text-xs sm:text-sm text-slate-700 space-y-1.5 list-disc pl-4">
+                ${ex.steps.map(s => `<li>${s}</li>`).join('')}
+              </ul>
+            </div>
+
+            <div class="lg:col-span-3 bg-emerald-50/70 border border-emerald-200/80 rounded-xl p-4 space-y-1.5">
+              <div class="text-xs font-bold uppercase tracking-wider text-emerald-800">Dampak Psikologis</div>
+              <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">${ex.impact}</p>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function filterExamples(cat) {
+      document.querySelectorAll('.ex-filter-btn').forEach(btn => {
+        btn.classList.remove('active', 'bg-emerald-600', 'text-white', 'font-bold');
+        btn.classList.add('bg-slate-100', 'text-slate-700', 'font-semibold');
+      });
+      const active = document.querySelector(`.ex-filter-btn[data-filter="${cat}"]`);
+      if (active) {
+        active.classList.add('active', 'bg-emerald-600', 'text-white', 'font-bold');
+        active.classList.remove('bg-slate-100', 'text-slate-700', 'font-semibold');
+      }
+      renderExamples(cat);
+    }
+
+    // ==================== TAB 3: TRANSITION TIMER & PRAISE TRANSFORMER ====================
+    let timerInterval = null;
+
+    function startTransitionTimer(seconds) {
+      clearInterval(timerInterval);
+      let remaining = seconds;
+      const total = seconds;
+      const display = document.getElementById('timer-display');
+      const progress = document.getElementById('timer-progress');
+      const badge = document.getElementById('transition-phase-badge');
+      const script = document.getElementById('transition-script');
+
+      badge.textContent = "Fase Perpindahan Berlangsung";
+      badge.className = "inline-block px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-bold uppercase";
+      script.textContent = "\"Silakan berpindah ke meja kelompok dengan tenang sebelum waktu habis. Pastikan alat tulis sudah dibawa.\"";
+
+      const updateUI = () => {
+        const mins = String(Math.floor(remaining / 60)).padStart(2, '0');
+        const secs = String(remaining % 60).padStart(2, '0');
+        display.textContent = `${mins}:${secs}`;
+        progress.style.width = `${(remaining / total) * 100}%`;
+      };
+
+      updateUI();
+      timerInterval = setInterval(() => {
+        remaining--;
+        if (remaining <= 0) {
+          clearInterval(timerInterval);
+          display.textContent = "00:00";
+          progress.style.width = "0%";
+          badge.textContent = "Transisi Selesai • Fokus Tugas";
+          badge.className = "inline-block px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-bold uppercase";
+          script.textContent = "\"Waktu habis. Semua kelompok sudah siap di posisi masing-masing. Silakan mulai diskusi Langkah 1.\"";
+        } else {
+          updateUI();
+        }
+      }, 1000);
+    }
+
+    function resetTransitionTimer() {
+      clearInterval(timerInterval);
+      document.getElementById('timer-display').textContent = "00:60";
+      document.getElementById('timer-progress').style.width = "100%";
+      const badge = document.getElementById('transition-phase-badge');
+      badge.textContent = "Siap Memulai Transisi";
+      badge.className = "inline-block px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-bold uppercase";
+      document.getElementById('transition-script').textContent = "\"Perhatian semuanya... (angkat tangan 5 detik). Jangan bergerak dulu, dengarkan tugas kelompok terlebih dahulu sebelum berpindah!\"";
+    }
+
+    const praisePairs = [
+      {
+        id: "p1",
+        reactive: "\"Dilarang ribut! Kalian ini susah sekali diatur saat diskusi!\"",
+        positive: "\"Mari kita gunakan suara pelan level diskusi kelompok agar setiap anggota dapat mendengar gagasan temannya dengan jelas.\""
+      },
+      {
+        id: "p2",
+        reactive: "\"Bagus sekali, Kelompok 2 memang paling pintar di kelas ini.\"",
+        positive: "\"Terima kasih Kelompok 2 yang sudah membagi peran pencatat dan penyaji secara adil sehingga analisis selesai tepat waktu.\""
+      },
+      {
+        id: "p3",
+        reactive: "\"Kenapa tugasmu belum dikumpulkan juga? Kamu selalu terlambat!\"",
+        positive: "\"Ibu perhatikan bagian analisis nomor 2 belum selesai. Bagian mana yang membingungkan agar kita pecah langkahnya bersama?\""
+      }
+    ];
+
+    function renderPraiseTransformer() {
+      const container = document.getElementById('praise-transformer-list');
+      container.innerHTML = praisePairs.map(pair => `
+        <div class="p-4 rounded-xl border border-slate-200 bg-slate-50 space-y-2.5">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="text-[11px] font-bold uppercase text-rose-700">Kalimat Reaktif / Umum:</span>
+              <p class="text-xs sm:text-sm text-slate-700 italic">${pair.reactive}</p>
+            </div>
+            <button onclick="togglePositivePhrase('${pair.id}')" class="shrink-0 px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold transition">
+              Ubah ke Positif
+            </button>
+          </div>
+          <div id="pos-${pair.id}" class="hidden p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-xs sm:text-sm text-emerald-950">
+            <span class="font-bold text-emerald-800 block text-[11px] uppercase mb-0.5">Komunikasi Otoritatif &amp; Spesifik:</span>
+            ${pair.positive}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function togglePositivePhrase(id) {
+      const box = document.getElementById('pos-' + id);
+      box.classList.toggle('hidden');
+    }
+
+    const scenarioSims = [
+      {
+        id: "sc1",
+        title: "Situasi A: Dua Siswa Mengobrol di Barisan Belakang",
+        prompt: "Saat Anda menjelaskan materi inti di papan tulis, dua siswa di belakang terus berbisik dan tertawa kecil sehingga mulai mengganggu teman di sebelahnya.",
+        options: [
+          { text: "Menghentikan pelajaran dan menegur keras nama mereka di depan seluruh kelas agar jera.", correct: false, feedback: "Kurang efektif: Teguran keras di depan umum memutus momentum pelajaran seluruh kelas (ripple effect negatif) dan berisiko memicu pembelaan diri siswa." },
+          { text: "Melakukan kontak mata singkat dan berjalan mendekati meja mereka (proximity control) sambil tetap melanjutkan penjelasan.", correct: true, feedback: "Tepat! Teknik overlapping dan proximity control (Jacob Kounin) menghentikan perilaku menyimpang secara profil rendah tanpa mempermalukan siswa maupun menghentikan alur belajar." }
+        ]
+      },
+      {
+        id: "sc2",
+        title: "Situasi B: Merumuskan Kesepakatan Kelas Awal Semester",
+        prompt: "Anda ingin memastikan siswa menghargai pendapat teman saat sesi diskusi dan presentasi kelas berlangsung sepanjang semester.",
+        options: [
+          { text: "Menempelkan poster bertuliskan 'DILARANG MEMOTONG PEMBICARAAN ORANG LAIN' dan memberi poin hukuman bagi pelanggar.", correct: false, feedback: "Kurang optimal: Aturan berbasis larangan sepihak cenderung hanya menghasilkan kepatuhan eksternal karena takut dihukum, bukan regulasi diri." },
+          { text: "Berdiskusi bersama siswa menyepakati komitmen positif: 'Kami mendengarkan secara aktif ketika orang lain berbicara' beserta alasannya.", correct: true, feedback: "Tepat! Kesepakatan kolaboratif dengan bahasa positif menumbuhkan rasa memiliki (ownership) dan tanggung jawab internal pada diri peserta didik." }
+        ]
+      }
+    ];
+
+    function renderScenarioSims() {
+      const container = document.getElementById('scenario-sim-container');
+      container.innerHTML = scenarioSims.map(sc => `
+        <div class="p-5 rounded-2xl border border-slate-200 bg-slate-50/70 space-y-3.5">
+          <h4 class="font-bold text-slate-900 text-base">${sc.title}</h4>
+          <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">${sc.prompt}</p>
+          <div class="space-y-2">
+            ${sc.options.map((opt, idx) => `
+              <button onclick="selectScenarioOption('${sc.id}', ${idx})" class="w-full text-left p-3.5 rounded-xl bg-white border border-slate-200 hover:border-emerald-400 text-xs sm:text-sm text-slate-800 transition">
+                ${opt.text}
+              </button>
+            `).join('')}
+          </div>
+          <div id="sc-fb-${sc.id}" class="hidden p-3.5 rounded-xl text-xs sm:text-sm leading-relaxed"></div>
+        </div>
+      `).join('');
+    }
+
+    function selectScenarioOption(scId, idx) {
+      const sc = scenarioSims.find(s => s.id === scId);
+      const chosen = sc.options[idx];
+      const fb = document.getElementById('sc-fb-' + scId);
+      fb.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-200', 'text-emerald-950', 'bg-amber-50', 'border-amber-200', 'text-amber-950');
+      fb.classList.add('border');
+      if (chosen.correct) {
+        fb.classList.add('bg-emerald-50', 'border-emerald-200', 'text-emerald-950');
+      } else {
+        fb.classList.add('bg-amber-50', 'border-amber-200', 'text-amber-950');
+      }
+      fb.textContent = chosen.feedback;
+    }
+
+    // ==================== TAB 5: 5 MULTIPLE CHOICE QUESTIONS ====================
+    const quizQuestions = [
+      {
+        q: "1. Dalam perspektif Psikologi Pendidikan modern, manakah tujuan utama dari pengelolaan kelas (classroom management) yang efektif?",
+        options: [
+          "Menjaga agar ruang kelas selalu sunyi senyap tanpa interaksi antarpeserta didik.",
+          "Memaksimalkan waktu belajar efektif (academic learning time), keamanan psikologis, dan regulasi diri siswa.",
+          "Memastikan guru memiliki otoritas mutlak untuk memberikan hukuman fisik maupun verbal.",
+          "Menyelesaikan seluruh bab buku teks secepat mungkin tanpa memperhatikan dinamika sosial kelas."
+        ],
+        answer: 1,
+        rationale: "Pengelolaan kelas modern berorientasi pada penciptaan ekosistem belajar yang aman secara psikologis, memaksimalkan waktu keterlibatan siswa dalam tugas akademik (academic learning time), dan menumbuhkan regulasi diri internal."
+      },
+      {
+        q: "2. Ketika seorang guru tetap melanjutkan penjelasan materi sambil berjalan perlahan mendekati dua siswa yang mulai mengobrol di barisan belakang hingga mereka kembali fokus, konsep manajemen kelas Jacob Kounin yang diterapkan adalah...",
+        options: [
+          "Overlapping dan proximity control (kewaspadaan dan penanganan tumpang tindih tanpa memutus alur pelajaran)",
+          "Gaya kepemimpinan permisif yang membiarkan perilaku siswa",
+          "Hukuman kuratif di depan publik untuk memberi efek jera",
+          "Pemisahan aturan moral dan prosedur administrasi"
+        ],
+        answer: 0,
+        rationale: "Jacob Kounin menekankan 'overlapping' (menangani dua hal sekaligus tanpa memutus momentum pelajaran) yang dipadukan dengan 'proximity control' (kedekatan fisik profil rendah)."
+      },
+      {
+        q: "3. Mengapa gaya kepemimpinan guru Otoritatif (Authoritative) dinilai paling efektif dalam menciptakan lingkungan belajar positif dibandingkan gaya Otoriter?",
+        options: [
+          "Karena guru otoritatif membebaskan siswa menentukan jadwal ujian sendiri tanpa batasan.",
+          "Karena guru otoritatif memadukan ekspektasi serta aturan yang jelas dan konsisten dengan kehangatan, empati, dan dialog dua arah.",
+          "Karena guru otoritatif tidak pernah memberikan umpan balik terhadap perilaku siswa.",
+          "Karena gaya otoriter terlalu banyak memberikan pujian spesifik kepada siswa."
+        ],
+        answer: 1,
+        rationale: "Mengadaptasi tipologi Baumrind, gaya otoritatif menyeimbangkan struktur/batasan yang jelas dengan kehangatan serta dukungan otonomi, sehingga menumbuhkan rasa aman dan tanggung jawab."
+      },
+      {
+        q: "4. Manakah contoh kalimat guru yang paling mencerminkan penerapan Behavior-Specific Praise (pujian spesifik perilaku)?",
+        options: [
+          "\"Wah, kalian semua memang anak-anak yang paling cerdas di sekolah ini.\"",
+          "\"Bagus sekali, pertahankan terus prestasi kalian ya.\"",
+          "\"Terima kasih kepada Kelompok 3 yang telah membagi peran pencatat dan penyaji dengan adil sehingga diskusi selesai tepat waktu.\"",
+          "\"Jangan seperti kelas sebelah yang selalu berisik saat kerja kelompok.\""
+        ],
+        answer: 2,
+        rationale: "Behavior-specific praise menyebutkan secara eksplisit perilaku positif spesifik yang dilakukan siswa (membagi peran dengan adil dan menyelesaikan diskusi tepat waktu), sehingga siswa tahu persis perilaku apa yang perlu diulangi."
+      },
+      {
+        q: "5. Dalam manajemen transisi aktivitas kelas, mengapa guru disarankan memberikan instruksi tugas terlebih dahulu sebelum meminta siswa berpindah tempat duduk ke kelompoknya?",
+        options: [
+          "Agar siswa menghabiskan lebih banyak waktu untuk mengobrol saat berpindah kursi.",
+          "Untuk mencegah kebingungan kognitif dan kegaduhan saat siswa sudah berada dalam posisi bergerak.",
+          "Karena prosedur transisi tidak memerlukan pengatur waktu visual.",
+          "Agar guru tidak perlu menggunakan isyarat perhatian nonverbal."
+        ],
+        answer: 1,
+        rationale: "Memberikan instruksi sebelum perpindahan ('Jangan bergerak dulu, dengarkan instruksinya...') memastikan perhatian siswa masih terpusat pada guru sebelum dinamika gerak fisik dimulai."
+      }
+    ];
+
+    function renderQuiz() {
+      const container = document.getElementById('quiz-container');
+      container.innerHTML = quizQuestions.map((item, qIdx) => `
+        <div class="p-5 rounded-xl border border-slate-200 bg-slate-50/60">
+          <p class="font-bold text-slate-900 text-sm sm:text-base mb-3.5 leading-relaxed">${item.q}</p>
+          <div class="space-y-2">
+            ${item.options.map((opt, oIdx) => `
+              <label class="flex items-start gap-3 p-3 rounded-lg bg-white border border-slate-200 hover:border-emerald-400 cursor-pointer transition text-sm">
+                <input type="radio" name="mc-q-${qIdx}" value="${oIdx}" class="mt-0.5 text-emerald-600 focus:ring-emerald-500">
+                <span class="text-slate-700">${opt}</span>
+              </label>
+            `).join('')}
+          </div>
+          <div id="mc-rat-${qIdx}" class="hidden mt-4 p-4 rounded-xl text-xs sm:text-sm leading-relaxed"></div>
+        </div>
+      `).join('');
+    }
+
+    function submitQuiz() {
+      const validationMsg = document.getElementById('quiz-validation-msg');
+      let unanswered = false;
+      const answers = [];
+
+      quizQuestions.forEach((_, idx) => {
+        const sel = document.querySelector(`input[name="mc-q-${idx}"]:checked`);
+        if (!sel) unanswered = true;
+        else answers.push(parseInt(sel.value, 10));
+      });
+
+      if (unanswered) {
+        validationMsg.classList.remove('hidden');
+        validationMsg.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return;
+      }
+      validationMsg.classList.add('hidden');
+
+      let correctCount = 0;
+      quizQuestions.forEach((item, idx) => {
+        const box = document.getElementById(`mc-rat-${idx}`);
+        const isCorrect = answers[idx] === item.answer;
+        if (isCorrect) correctCount++;
+
+        box.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-200', 'text-emerald-950', 'bg-rose-50', 'border-rose-200', 'text-rose-950');
+        box.classList.add('border');
+        if (isCorrect) {
+          box.classList.add('bg-emerald-50', 'border-emerald-200', 'text-emerald-950');
+          box.innerHTML = `<strong>✓ Jawaban Tepat!</strong><br>${item.rationale}`;
+        } else {
+          box.classList.add('bg-rose-50', 'border-rose-200', 'text-rose-950');
+          box.innerHTML = `<strong>✕ Kurang Tepat.</strong> Kunci jawaban: <em>${item.options[item.answer]}</em><br><span class="mt-1 inline-block">${item.rationale}</span>`;
+        }
+      });
+
+      const badge = document.getElementById('quiz-score-badge');
+      document.getElementById('quiz-score-value').textContent = correctCount * 20;
+      badge.classList.remove('hidden');
+      badge.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function resetQuiz() {
+      document.querySelectorAll('input[type="radio"]').forEach(r => r.checked = false);
+      document.getElementById('quiz-validation-msg').classList.add('hidden');
+      document.getElementById('quiz-score-badge').classList.add('hidden');
+      quizQuestions.forEach((_, idx) => {
+        document.getElementById(`mc-rat-${idx}`).classList.add('hidden');
+      });
+    }
+
+    // Initialize all sections
+    document.addEventListener('DOMContentLoaded', () => {
+      selectPillar(1);
+      renderExamples('all');
+      renderPraiseTransformer();
+      renderScenarioSims();
+      renderQuiz();
+    });
+  </script>
+</body>
+</html>
